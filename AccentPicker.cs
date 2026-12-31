@@ -1,0 +1,12 @@
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+namespace MacroDeck {
+ public sealed class AccentPicker:Form {
+  TextBox hex;Panel swatch;TrackBar red,green,blue;bool updating;public Color Color{get;private set;}
+  public AccentPicker(Color initial){Text="Accent color";BackColor=Theme.Bg;ForeColor=Theme.Text;FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=MinimizeBox=false;StartPosition=FormStartPosition.CenterParent;ClientSize=new Size(390,340);RoundWindow.Attach(this);Controls.Add(Theme.Label("Accent color",22,18,350,32,18,Theme.Text));swatch=new Panel{Bounds=new Rectangle(24,64,64,42)};Controls.Add(swatch);hex=Theme.TextBox(104,69,260);hex.MaxLength=7;Controls.Add(hex);Color=initial;
+   red=Slider("R",120);green=Slider("G",168);blue=Slider("B",216);Action changed=delegate{if(updating)return;Color=Color.FromArgb(red.Value,green.Value,blue.Value);updating=true;hex.Text=ColorTranslator.ToHtml(Color);swatch.BackColor=Color;updating=false;};red.ValueChanged+=delegate{changed();};green.ValueChanged+=delegate{changed();};blue.ValueChanged+=delegate{changed();};hex.TextChanged+=delegate{if(updating)return;int rgb;if(hex.Text.Length==7&&hex.Text[0]=='#'&&int.TryParse(hex.Text.Substring(1),System.Globalization.NumberStyles.HexNumber,System.Globalization.CultureInfo.InvariantCulture,out rgb)){Color=Color.FromArgb((rgb>>16)&255,(rgb>>8)&255,rgb&255);Sync();}};Sync();var cancel=Theme.Button("Cancel",116,284,110,false);cancel.DialogResult=DialogResult.Cancel;Controls.Add(cancel);CancelButton=cancel;var apply=Theme.Button("Apply",240,284,124,true);Controls.Add(apply);apply.Click+=delegate{int rgb;if(hex.Text.Length!=7||hex.Text[0]!='#'||!int.TryParse(hex.Text.Substring(1),System.Globalization.NumberStyles.HexNumber,System.Globalization.CultureInfo.InvariantCulture,out rgb)){DarkMessage.Show(this,"Enter a hex color such as #8000FF.");return;}DialogResult=DialogResult.OK;Close();};AcceptButton=apply;}
+  TrackBar Slider(string label,int y){Controls.Add(Theme.Label(label,24,y,32,30,11,Theme.Muted));var slider=new TrackBar{Bounds=new Rectangle(60,y,308,38),Minimum=0,Maximum=255,TickStyle=TickStyle.None,BackColor=Theme.Bg};Controls.Add(slider);return slider;}
+  void Sync(){updating=true;red.Value=Color.R;green.Value=Color.G;blue.Value=Color.B;hex.Text="#"+Color.R.ToString("X2")+Color.G.ToString("X2")+Color.B.ToString("X2");swatch.BackColor=Color;updating=false;}
+ }
+}

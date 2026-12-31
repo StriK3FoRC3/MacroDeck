@@ -1,0 +1,38 @@
+# Only the files listed here go into the repository.
+# Everything else in this folder (builds, backups, notes, test output, settings) stays local.
+/*
+
+# Project files
+!/.gitignore
+!/README.md
+!/TECHNICAL.md
+!/THIRD_PARTY_NOTICES.md
+!/LICENSE.txt
+!/Screenshot1.png
+!/Screenshot2.png
+!/build.ps1
+!/generate-icon.ps1
+!/version.json
+!/app.manifest
+!/new icon.png
+
+# Source code (Version.g.cs is written by build.ps1)
+!/*.cs
+/Version.g.cs
+
+# Third-party driver: only the files the build needs, plus its license text
+!/driver/
+/driver/*
+!/driver/package/
+/driver/package/*
+!/driver/package/Interception/
+/driver/package/Interception/*
+!/driver/package/Interception/library/
+/driver/package/Interception/library/*
+!/driver/package/Interception/library/x64/
+/driver/package/Interception/library/x64/*
+!/driver/package/Interception/library/x64/interception.dll
+!/driver/package/Interception/command line installer/
+!/driver/package/Interception/licenses/
+/driver/package/Interception/licenses/*
+!/driver/package/Interception/licenses/non-commercial-usage/
