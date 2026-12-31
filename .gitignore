@@ -1,8 +1,9 @@
 # Only the files listed here go into the repository.
 # Everything else in this folder (builds, backups, notes, test output, settings) stays local.
+# Keep the root short: at most 10 files. Source goes into src, tests into tests.
 /*
 
-# Project files
+# Project files in the root
 !/.gitignore
 !/README.md
 !/TECHNICAL.md
@@ -11,14 +12,13 @@
 !/Screenshot1.png
 !/Screenshot2.png
 !/build.ps1
-!/generate-icon.ps1
 !/version.json
-!/app.manifest
-!/new icon.png
 
-# Source code (Version.g.cs is written by build.ps1)
-!/*.cs
-/Version.g.cs
+# Source code and tests (Version.g.cs and app.ico are written by build.ps1)
+!/src/
+/src/Version.g.cs
+/src/app.ico
+!/tests/
 
 # Third-party driver: only the files the build needs, plus its license text
 !/driver/

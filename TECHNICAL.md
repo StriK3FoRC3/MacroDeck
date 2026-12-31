@@ -9,6 +9,12 @@
 - Macro playback runs on its own thread on one stopwatch timeline with a high-resolution timer.
 - The app runs without administrator rights. Only installing or removing the driver asks for them.
 
+## Folders in this repository
+- `src\`: the source code of the app, its icon and its manifest.
+- `tests\`: test code. It is only compiled into test builds.
+- `driver\`: the third-party Interception files, see `THIRD_PARTY_NOTICES.md`.
+- `build.ps1` and `version.json` stay in the root.
+
 ## Files next to the exe
 - `MacroDeck.json`: all settings (devices, layouts, profiles, assignments, macros).
 - `MacroDeck.json.bak`: previous save.
@@ -58,7 +64,7 @@ Switches:
 - Local builds show `v<version>-dev V<n>`.
 - Only a `-Release` build shows the plain `v<version>`. That one is for GitHub.
 - A live build raises `dev` by one after a successful compile. Other builds do not change the file.
-- `Version.g.cs` is written by the build and is not in the repository.
+- `src\Version.g.cs` is written by the build and is not in the repository.
 
 ## Tests
 - Test code is only in test builds.
