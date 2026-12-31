@@ -13,6 +13,7 @@
 - `src\`: the source code of the app, its icon and its manifest.
 - `tests\`: test code. It is only compiled into test builds.
 - `driver\`: the third-party Interception files, see `THIRD_PARTY_NOTICES.md`.
+- `screenshots\`: the pictures used in `README.md`.
 - `build.ps1` and `version.json` stay in the root.
 
 ## Files next to the exe

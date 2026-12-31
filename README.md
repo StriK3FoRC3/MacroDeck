@@ -1,6 +1,6 @@
 ﻿# MacroDeck
 <div align="center">
-    <img src="Screenshot1.png" width="700px">
+    <img src="screenshots/Screenshot1.png" width="700px">
 </div>
 
 ⚠️Disclaimer⚠️: This app was created with the help of Claude. 
@@ -47,17 +47,88 @@ Windows may show a blue warning, because the app is new and not signed. If you t
 ## How do I use it?
 
 ### Add your pad
-1. Click the **+** at the top, next to the tabs. An empty page for your pad opens.
-2. Click **Create Layout**. Type a name and click **Start recording**.
-3. Press the keys of your pad row by row, from left to right. The first key you press tells MacroDeck which device is your pad.
-4. To start the next row, press its first key twice, or click **New row**.
-5. Click **Finish layout**.
 
-Tips for this window:
-- Wide key: press it three times.
-- Tall key: press it again in the row below.
-- Gap between keys: click **Skip space**.
-- Made a mistake: click **Undo**.
+MacroDeck has to know your pad first: which keys it has and where they sit. This picture of your pad is called a **layout**. You do this once for every pad.
+
+Click the **+** at the top, next to the tabs. An empty page opens with two buttons.
+
+<div align="center">
+    <img src="screenshots/Screenshot3.png" width="700px">
+</div>
+
+You have three ways to get a layout:
+
+| Way | Best for | Button |
+|---|---|---|
+| **1. Record it** | Any macro pad. You press the keys and MacroDeck draws them. | **Create Layout** |
+| **2. Import a MacroDeck file** | Someone with the same pad gave you their layout file. | **Import Layout** |
+| **3. Import from Keyboard Layout Editor** | Normal keyboards, and pads that have a layout on that website. | **Import Layout** |
+
+#### Way 1: Record it
+
+1. Click **Create Layout**.
+2. Type a name for your pad and click **Start recording**.
+3. Press the top left key of your pad. This first key tells MacroDeck which device is your pad. Other keyboards are ignored from now on.
+4. Press the other keys of the first row, one by one, from left to right. Every key shows up in the picture.
+5. Click **New row**. Then press the keys of the next row, again from left to right.
+6. Do that for every row.
+7. Click **Finish layout**.
+
+<div align="center">
+    <img src="screenshots/Screenshot4.png" width="600px">
+</div>
+
+| Your pad has | What you do |
+|---|---|
+| A wide key, as wide as two keys | Press it three times in a row. |
+| A tall key, two rows high | Press it in the upper row. Press it again at the same spot in the row below. |
+| A gap where no key is | Click **Skip space**. |
+| A key that sends nothing, like Fn | Click **Add Fn**. It shows in the picture but cannot get a job. |
+
+- Made a mistake? Click **Undo**. **Restart recording** starts from zero.
+- Faster without the mouse: press the first key of a new row twice. That starts the new row too.
+- The window has to be in front while you press the keys.
+- Media keys like play, mute or volume can be recorded too.
+
+#### Way 2: Import a MacroDeck layout file
+
+Use this when someone with the same pad already made a layout. They save it with **Export layout** (see the table further down) and send you the file.
+
+1. Click **Import Layout**.
+2. Click **Choose file** and pick the file. The picture of the pad appears.
+3. Connect it to your pad: click the gear at the top right, click **Select USB Device**, then press any key on your pad.
+
+The file only holds the picture of the pad. It does not hold jobs.
+
+#### Way 3: Import from Keyboard Layout Editor
+
+[Keyboard Layout Editor](https://www.keyboard-layout-editor.com/) is a free website where people draw keyboards. It has ready-made layouts for common keyboards.
+
+1. Click **Import Layout**. The button **Open KLE** opens the website.
+2. Pick one of these:
+   - On the website, choose **Download JSON**. Then click **Choose file** in MacroDeck and pick that file.
+   - Or copy the link of the layout on the website, paste it into the box in MacroDeck and click **Import**.
+3. Connect it to your keyboard: click the gear at the top right, click **Select USB Device**, then press any key on it.
+
+- MacroDeck finds the keys by what is written on them, like A, F1 or Esc. Keys with other texts show in the picture but do not react. For a macro pad, recording works better.
+- Slanted keys and keys with odd shapes are not supported.
+
+#### Change a pad later
+
+Click the gear at the top right of the pad page.
+
+<div align="center">
+    <img src="screenshots/Screenshot5.png" width="700px">
+</div>
+
+| Button | What it does |
+|---|---|
+| **Select USB Device** | Connects this layout to a pad. Click it, then press any key on the pad. Use it after an import, on a new PC, or when the pad is plugged in but shows as disconnected. |
+| **Rename device** | Changes the name of the pad. |
+| **Recreate Layout** | Records the layout again. Jobs of keys that are still there are kept. |
+| **Import layout** | Adds one more pad from a file or a link. It does not change the pad you are looking at. |
+| **Export layout** | Saves the picture of this pad as a file, to share it or to keep it. |
+| **Remove device** | Deletes this pad and all its jobs. MacroDeck asks first. |
 
 ### Give a key a job
 1. Click a key in the picture.
@@ -80,7 +151,7 @@ To clear a key again, click **Remove assignment**.
 
 ### Macros
 <div align="center">
-    <img src="Screenshot2.png" width="700px">
+    <img src="screenshots/Screenshot2.png" width="700px">
 </div>
 
 1. Open the **Macros** tab.
@@ -132,7 +203,6 @@ Things to know:
 - MacroDeck has to see your key presses to know when a pad key is pressed. It only saves what you record into a macro yourself.
 - Antivirus programs sometimes warn about apps that read the keyboard. That is expected for an app like this.
 - A pad can have up to 256 keys.
-- Already have a layout file? Click the gear at the top right of the pad page and choose **Import layout**. Layouts from keyboard-layout-editor.com work too.
 
 ## Where are my settings?
 Everything is saved in the file `MacroDeck.json` in the same folder as the app. Backups are in that folder too.
