@@ -5,6 +5,7 @@
 - Key presses are read with Windows Raw Input, so the app knows which device a key came from. Only the selected device triggers actions.
 - Without driver mode the original key still reaches Windows.
 - Optional driver mode uses the Interception keyboard filter driver through `interception.dll`. Mapped keys of registered pads are swallowed, everything else is passed on. Media (consumer control) keys are not filtered by it.
+- Windows numbers every keyboard connection since it started, and Interception rejects every keyboard after the tenth until Windows restarts. `BlockedPads.cs` finds such a pad by opening its HID path without access rights: a rejected device fails with error 31. The app then shows a warning.
 - Low-level keyboard and mouse hooks are used only for the double-press filter and while a macro is being recorded.
 - Macro playback runs on its own thread on one stopwatch timeline with a high-resolution timer.
 - The app runs without administrator rights. Only installing or removing the driver asks for them.

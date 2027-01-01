@@ -38,7 +38,7 @@ any issues? contact me on [Discord](https://discord.com/users/687223692664504350
 Nothing else has to be installed.
 
 ## How do I install it?
-1. Go to the [download page](https://github.com/StriK3FoRC3/MacroDeck/releases) and download the file `MacroDeck-v0.1.0-Portable-win-x64.zip`.
+1. Go to the [download page](https://github.com/StriK3FoRC3/MacroDeck/releases) and download the file `MacroDeck-v0.1.1-Portable-win-x64.zip`.
 2. Right-click the file and choose **Extract All**. Pick a normal folder, for example in Documents.
 3. Open the new folder and double-click **MacroDeck**.
 
@@ -196,6 +196,12 @@ Things to know:
 - Media keys like play or volume cannot be hidden by it.
 - Some anti-cheat tools of online games may not accept a driver like this. If you play such games, it is better to leave it off.
 - To remove it, click **Uninstall optional driver** in the same place, then restart Windows.
+
+### My pad stopped working after I plugged it in again
+- The driver only accepts the first 10 keyboard connections after Windows starts. This is a limit of the driver, your pad is not broken.
+- One pad, keyboard or mouse often counts as 2, and every time you plug it in again counts too.
+- When all 10 are used, the driver blocks every new one. MacroDeck then shows a red **Restart Windows** warning. Click **Why?** below it to read more.
+- To fix it, restart Windows. Use **Restart**, not **Shut down**. Plugging the pad in again does not help.
 
 ## Good to know
 - Programs that were opened "as administrator" may ignore the keys MacroDeck presses.

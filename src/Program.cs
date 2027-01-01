@@ -160,7 +160,7 @@ namespace MacroDeck {
                 Assert(Store.Load().ActiveProfile==1 && File.Exists(Store.FilePath+".bak"),"Atomic replacement and backup");
                 Assert(Actions.Resolve("tools\\app.exe")==Path.Combine(temp,"tools\\app.exe"),"Relative path");
                 config.Profiles[0].Keys.RemoveAt(0); Reject(()=>Store.Save(config)); Assert(Store.Load().Profiles[0].Keys.Count==12,"Rejected save preserves original");
-                passed+=LayoutTests.Run();
+                passed+=LayoutTests.Run(); passed+=BlockedTests.Run();
                 byte[] installer=DriverCleanup.VerifiedInstaller(Path.Combine(original,"driver","install-interception.exe")); Assert(installer.Length>0,"Bundled driver installer accepted");
                 string changed=Path.Combine(temp,"install-interception.exe"); installer[installer.Length-1]^=1; File.WriteAllBytes(changed,installer); Reject(()=>DriverCleanup.VerifiedInstaller(changed));
                 CheckChatterGate(); CheckChatterHook();
