@@ -35,7 +35,7 @@ namespace MacroDeck {
  public class RecordingOptionsView:UserControl {
   readonly Action<MacroRecordingOptions> changed;MacroRecordingOptions value;bool loading;
   Panel content;ComboBox start;TextBox shortcut;RecordingChoice recorded,fixedMode,randomMode,none;RecordingDelayInput fixedDelay,minimum,maximum;
-  public RecordingOptionsView(MacroRecordingOptions options,Action<MacroRecordingOptions> onChanged){changed=onChanged;Size=new Size(270,398);BackColor=Theme.Tile;AutoScroll=true;
+  public RecordingOptionsView(MacroRecordingOptions options,Action<MacroRecordingOptions> onChanged){changed=onChanged;Size=new Size(270,398);BackColor=Theme.Tile;AutoScroll=true;Theme.DarkScrollBars(this);
    content=new Panel{Location=Point.Empty,Size=new Size(268,396),BackColor=Theme.Tile};Controls.Add(content);
    content.Controls.Add(Theme.Label("START DELAY",18,14,150,30,9,Theme.Text));start=Theme.Combo(174,14,76);start.Font=Theme.Font(9);start.AccessibleName="Recording start delay";foreach(int seconds in new[]{0,1,2,3,5,10,30,60})start.Items.Add(seconds+"s");content.Controls.Add(start);
    Line(58);content.Controls.Add(Theme.Label("SHORTCUT KEY",18,68,232,24,9,Theme.Text));shortcut=Theme.TextBox(18,98,232);shortcut.Font=Theme.Font(10);shortcut.ReadOnly=true;shortcut.AccessibleName="Recording shortcut";content.Controls.Add(shortcut);content.Controls.Add(Theme.Label("Start/stop on this page.\nF1-F24 or Ctrl/Alt + key. Backspace clears.",18,128,232,32,8,Theme.Muted));

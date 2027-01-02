@@ -29,7 +29,7 @@ namespace MacroDeck {
   bool Connected(){return input==null||input.ConnectedPaths().Any(p=>DeviceIdentity.Same(p,Recorder.DevicePath));}
   void OnDevicesChanged(){if(!recording||Recorder.DevicePath.Length==0)return;try{if(!Connected()){feedback.Text="Device disconnected. Reconnect it, or restart to select another.";finish.Enabled=false;}else Render();}catch{feedback.Text="Could not check the device. Reconnect and try again.";finish.Enabled=false;}}
   public void Render(){
-   var l=Recorder.Rows.Count>0?new PadLayout{Rows=Recorder.Rows}:null;preview.SetLayout(l,null);
+   var l=Recorder.Rows.Count>0?new PadLayout{Id="recording",Rows=Recorder.Rows}:null;preview.SetLayout(l,null);
    int keys=l==null?0:l.Keys.Count;device.Text=Recorder.DevicePath.Length==0?"Waiting for your pad…":RawKeyboard.Describe(Recorder.DevicePath)+"  ·  "+keys+" keys";
    feedback.Text=Recorder.Message;finish.Enabled=keys>0;undo.Enabled=recording&&Recorder.Rows.Count>0;
   }

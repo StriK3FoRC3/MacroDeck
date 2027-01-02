@@ -41,12 +41,16 @@ namespace MacroDeck {
         public int WindowWidth{get;set;}public int WindowHeight{get;set;}public bool WindowMaximized{get;set;}
         public string AccentColor{get;set;}public int UiScale{get;set;}public bool HoverInfo{get;set;}public int HoverSize{get;set;}public int HoverSizeVersion{get;set;}public bool AutoBackups{get;set;}public int BackupCount{get;set;}public bool ConnectionNotifications{get;set;}public bool ErrorNotifications{get;set;}
         public bool MacrosEnabled {get;set;}
+        /* The Macros tab comes after this many device tabs. */
+        public int MacroTabIndex{get;set;}
+        /* Layout ids in the order of the device tabs; ids not listed come last. Layouts keeps its own order, which decides who gets a shared pad. */
+        public List<string> TabOrder{get;set;}
         public bool StartWithWindows {get;set;}
         public bool StartMinimized { get; set; }
         public int ChatterFilterMs {get;set;}
         public List<Profile> Profiles { get; set; }
         public List<PadLayout> Layouts { get; set; }
-        public Settings() { WindowWidth=891;WindowHeight=517;AccentColor="#8000FF";UiScale=100;HoverInfo=true;HoverSize=100;HoverSizeVersion=1;AutoBackups=true;BackupCount=5;ErrorNotifications=true;Macros=new List<MacroDefinition>();MacroRecording=new MacroRecordingOptions(); Version = 3; Columns = 3; CloseToTray = true; Profiles = new List<Profile> { new Profile() }; Layouts=new List<PadLayout>(); }
+        public Settings() { WindowWidth=891;WindowHeight=517;AccentColor="#8000FF";UiScale=100;HoverInfo=true;HoverSize=100;HoverSizeVersion=1;AutoBackups=true;BackupCount=5;ErrorNotifications=true;Macros=new List<MacroDefinition>();MacroRecording=new MacroRecordingOptions(); Version = 3; Columns = 3; CloseToTray = true; Profiles = new List<Profile> { new Profile() }; Layouts=new List<PadLayout>(); TabOrder=new List<string>(); }
     }
     public static class Store {
         public static string Folder = AppDomain.CurrentDomain.BaseDirectory;
@@ -61,7 +65,7 @@ namespace MacroDeck {
             NormalizeHoverSize(value,File.ReadAllText(FilePath,Encoding.UTF8));
             value.ChatterFilterMs=Math.Max(0,Math.Min(200,value.ChatterFilterMs));
             foreach(var profile in value.Profiles??new List<Profile>())if(profile!=null)foreach(var binding in profile.Keys??new List<Binding>())if(binding!=null)binding.Action=Actions.Normalize(binding.Action);
-            Migrated=value.Version==1 || value.Version==2; Layouts.Migrate(value); Validate(value); return value;
+            Migrated=value.Version==1 || value.Version==2; Layouts.Migrate(value); Validate(value); value.MacroTabIndex=Math.Max(0,Math.Min(value.Layouts.Count,value.MacroTabIndex)); return value;
         }
         public static void NormalizeHoverSize(Settings settings,string json){if(json.IndexOf("\"HoverSizeVersion\"",StringComparison.Ordinal)<0){if(json.IndexOf("\"HoverSize\"",StringComparison.Ordinal)>=0)settings.HoverSize=Math.Max(50,Math.Min(200,(int)Math.Round(settings.HoverSize/0.8/5)*5));settings.HoverSizeVersion=1;}}
         public static void Validate(Settings value) {

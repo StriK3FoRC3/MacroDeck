@@ -23,7 +23,7 @@ any issues? contact me on [Discord](https://discord.com/users/687223692664504350
 - **Record macros.** A macro is a series of key presses and mouse clicks, played back with one key. You can edit every step and every pause.
 - **Hold a key down for you.** Press once to hold, press again to let go (Hold key).
 - **Use profiles.** Keep several sets of jobs for the same pad and switch with one click.
-- **Use several pads.** Each pad gets its own tab.
+- **Use several pads.** Each pad gets its own tab. Drag the tabs to sort them.
 - **Add your own pictures.** Put your own icons on keys.
 - **Switch speaker or microphone.** One key can switch the Windows speaker or microphone.
 - **Fix double presses.** A filter stops worn keys from pressing twice by mistake (double-press filter).
@@ -38,7 +38,7 @@ any issues? contact me on [Discord](https://discord.com/users/687223692664504350
 Nothing else has to be installed.
 
 ## How do I install it?
-1. Go to the [download page](https://github.com/StriK3FoRC3/MacroDeck/releases) and download the file `MacroDeck-v0.1.1-Portable-win-x64.zip`.
+1. Go to the [download page](https://github.com/StriK3FoRC3/MacroDeck/releases) and download the file `MacroDeck-v0.1.2-Portable-win-x64.zip`.
 2. Right-click the file and choose **Extract All**. Pick a normal folder, for example in Documents.
 3. Open the new folder and double-click **MacroDeck**.
 
@@ -154,7 +154,7 @@ To clear a key again, click **Remove assignment**.
     <img src="screenshots/Screenshot2.png" width="700px">
 </div>
 
-1. Open the **Macros** tab.
+1. Open the **Macros** tab at the top. Small tabs only show an icon. Point at one to see its name.
 2. Click **Record**.
 3. Do your key presses and clicks. This works in other programs too.
 4. Stop the recording and click **Save**.
@@ -163,7 +163,7 @@ Mouse movement is not recorded. You can change every pause, delete steps, undo a
 
 ### Good to have: pause and tray
 - **Pause mappings** switches all keys back to normal. Click **Resume mappings** to turn them on again.
-- With **Close to tray** turned on in **Settings**, closing the window does not stop the app. It keeps working next to the clock.
+- With **Close to tray** turned on in **Settings** (the gear at the top left), closing the window does not stop the app. It keeps working next to the clock.
 - Double-click the icon there to open it again.
 - To really close it, right-click the icon and choose **Exit**.
 

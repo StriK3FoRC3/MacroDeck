@@ -16,12 +16,13 @@ namespace MacroDeck {
             if(args.Contains("--driver-install")){DriverCleanup.Install();return;}
 #if !TESTS
             // Test arguments only work in test builds. Exit here so they never start the normal app.
-            if(args.Intersect(new[] {"--media-test","--ui-test","--timing-test","--macro-test","--self-test","--device-test","--layout-preview","--input-test","--launch-probe","--preview"}).Any()){Environment.ExitCode=2;return;}
+            if(args.Intersect(new[] {"--media-test","--ui-test","--timing-test","--macro-test","--self-test","--device-test","--layout-preview","--input-test","--launch-probe","--preview","--switch-bench"}).Any()){Environment.ExitCode=2;return;}
 #endif
             Native.SetProcessDPIAware(); Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false);
 #if TESTS
             if(args.Contains("--media-test")) { try { using(var input=new RawKeyboard()) File.WriteAllText(Path.Combine(Store.Folder,"media-test-results.txt"),input.TestMediaDecoder()); } catch(Exception ex) {File.WriteAllText(Path.Combine(Store.Folder,"media-test-results.txt"),"FAIL: "+ex);Environment.ExitCode=1;} return; }
             if(args.Contains("--ui-test")) {UiTests.Run();return;}
+            if(args.Contains("--switch-bench")) { SwitchBench.Run(); return; }
             if(args.Contains("--timing-test")) { PlaybackTests.Run(); return; }
             if(args.Contains("--macro-test")) { MacroEditorTests.Run(); return; }
             if(args.Contains("--self-test")) { SelfTest.Run(); return; }

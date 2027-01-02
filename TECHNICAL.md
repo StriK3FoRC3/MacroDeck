@@ -7,6 +7,8 @@
 - Optional driver mode uses the Interception keyboard filter driver through `interception.dll`. Mapped keys of registered pads are swallowed, everything else is passed on. Media (consumer control) keys are not filtered by it.
 - Windows numbers every keyboard connection since it started, and Interception rejects every keyboard after the tenth until Windows restarts. `BlockedPads.cs` finds such a pad by opening its HID path without access rights: a rejected device fails with error 31. The app then shows a warning.
 - Low-level keyboard and mouse hooks are used only for the double-press filter and while a macro is being recorded.
+- Each layout keeps its own hidden page of key tiles (up to 256 keys in total). A switch swaps pages while painting is frozen, then paints once.
+- The tab order is saved as `TabOrder` and `MacroTabIndex`. The order of `Layouts` in the file never changes, so dragging tabs cannot change which layout a pad uses.
 - Macro playback runs on its own thread on one stopwatch timeline with a high-resolution timer.
 - The app runs without administrator rights. Only installing or removing the driver asks for them.
 
@@ -74,10 +76,11 @@ Switches:
 
 | Argument | What it checks |
 |---|---|
-| `--self-test` | Saving and loading, validation, layout recording, device filtering, driver key filter, migration (862 checks) |
+| `--self-test` | Saving and loading, validation, layout recording, device filtering, driver key filter, migration (882 checks) |
 | `--macro-test` | Macro editing, undo and redo, nested macros, recording options (125 checks) |
 | `--timing-test` | Playback timing and stopping a running macro |
-| `--ui-test` | Window, settings pages, key drawing, close to tray |
+| `--ui-test` | Window, settings pages, key drawing, tabs (animation, drag order), drop-down lists, close to tray |
+| `--switch-bench` | Speed of switching between two layouts (`switch-bench-results.txt`). A measurement, not a pass/fail test |
 
 - Results are written as text files next to the exe: `test-results.txt`, `macro-test-results.txt`, `timing-test-results.txt`, `ui-test-results.txt`.
 - Exit code 0 means pass.

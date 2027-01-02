@@ -135,7 +135,7 @@ namespace MacroDeck {
     var toggle=new ModifierToggle{Text=ShortcutKeys.ModifierNames[i],AccessibleName=ShortcutKeys.ModifierNames[i]+" modifier",Font=Theme.Font(9),Bounds=new Rectangle(i*(width+4)/4,36,(width+4)/4-4,28)};
     toggle.CheckedChanged+=delegate{if(!syncing)Rebuild();};toggles[i]=toggle;Controls.Add(toggle);
    }
-   list=Theme.Combo(0,72,width-76);list.AccessibleName="Shortcut key";list.MaxDropDownItems=10;list.IntegralHeight=false;list.DropDownHeight=264;
+   list=Theme.Combo(0,72,width-76);list.AccessibleName="Shortcut key";
    list.Items.Add("(none)");list.Items.AddRange(ShortcutKeys.All.Select(k=>(object)k.Display).ToArray());Controls.Add(list);
    list.SelectedIndexChanged+=delegate{if(!syncing){unlisted=0;Rebuild();}};
    var clear=Theme.Button("Clear",width-70,72,70,false);clear.Height=28;clear.AccessibleName="Clear shortcut";Controls.Add(clear);clear.Click+=delegate{Change("");};
